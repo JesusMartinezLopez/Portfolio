@@ -1,3 +1,7 @@
+export function publicPath(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
+
 export const portfolio = {
   name: "Jesús Martínez López",
   title: "Full Stack & AI Developer",

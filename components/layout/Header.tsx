@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/ui/Primitives";
-import { navigation } from "@/data/portfolio";
+import { navigation, publicPath } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
 export function Header() {
@@ -13,7 +13,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileNav = useRef<HTMLElement>(null);
-  const href = (id: string) => `${home ? "" : "/"}#${id}`;
+  const href = (id: string) => `${home ? "" : publicPath("/")}#${id}`;
   const select = (id: string) => {
     if (!open) return;
     setOpen(false);
@@ -45,7 +45,7 @@ export function Header() {
   return (
     <header className={`site-header${scrolled || open ? " scrolled" : ""}`}>
       <div className="wrap header-inner">
-        <Brand href={href("inicio")} />
+        <Brand href={home ? "#inicio" : "/#inicio"} />
         <nav className="desktop-nav" aria-label="Navegación principal">{links}</nav>
         <a className="button header-cta" href={href("contacto")} aria-current={home && active === "contacto" ? "location" : undefined}>Hablemos <ArrowUpRight size={17} aria-hidden="true" /></a>
         <button ref={trigger} className="icon-button menu-button" type="button" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>

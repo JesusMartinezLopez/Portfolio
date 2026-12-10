@@ -1,4 +1,4 @@
-import { portfolio } from "@/data/portfolio";
+import { portfolio, publicPath } from "@/data/portfolio";
 
 function getSiteUrl() {
   const configured = process.env.SITE_URL?.trim();
@@ -14,7 +14,7 @@ export const siteUrl = getSiteUrl();
 export const siteTitle = `${portfolio.name} | ${portfolio.title}`;
 
 export function canonical(path: string) {
-  return siteUrl ? new URL(path, siteUrl).href : undefined;
+  return siteUrl ? new URL(publicPath(path), siteUrl).href : undefined;
 }
 
 export const personSchema = {

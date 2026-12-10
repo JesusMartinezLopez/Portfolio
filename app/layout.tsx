@@ -7,6 +7,8 @@ import { portfolio } from "@/data/portfolio";
 import { canonical, siteTitle, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
+const socialImage = canonical("/opengraph-image");
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: siteTitle, template: `%s | ${portfolio.name}` },
@@ -15,11 +17,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website", locale: "es_ES", title: siteTitle, description: portfolio.seoDescription,
     siteName: portfolio.name, url: canonical("/"),
-    images: siteUrl ? [{ url: new URL("/opengraph-image", siteUrl), width: 1200, height: 630, alt: siteTitle }] : undefined,
+    images: socialImage ? [{ url: socialImage, width: 1200, height: 630, alt: siteTitle }] : undefined,
   },
   twitter: {
     card: "summary_large_image", title: siteTitle, description: portfolio.seoDescription,
-    images: siteUrl ? [new URL("/opengraph-image", siteUrl)] : undefined,
+    images: socialImage ? [socialImage] : undefined,
   },
 };
 

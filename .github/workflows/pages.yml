@@ -1,0 +1,56 @@
+name: Publicar portfolio en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar portfolio
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Obtener la URL de GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Generar la exportación estática
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+      - name: Subir la carpeta out
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar el artefacto
+        id: deployment
+        uses: actions/deploy-pages@v4

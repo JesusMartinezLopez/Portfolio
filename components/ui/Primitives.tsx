@@ -1,7 +1,7 @@
 import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { siGithub } from "simple-icons";
-import { portfolio } from "@/data/portfolio";
+import { portfolio, publicPath } from "@/data/portfolio";
 
 export function SectionHeading({ label, title, description }: { label: string; title: string; description?: string }) {
   return (
@@ -18,7 +18,7 @@ export function Tags({ items }: { items: readonly string[] }) {
 }
 
 export function DownloadCV() {
-  return <a className="button button-outline" href={portfolio.cv} download><ArrowDownToLine size={17} aria-hidden="true" /> Descargar CV</a>;
+  return <a className="button button-outline" href={publicPath(portfolio.cv)} download><ArrowDownToLine size={17} aria-hidden="true" /> Descargar CV</a>;
 }
 
 export function Brand({ href = "/#inicio" }: { href?: string }) {

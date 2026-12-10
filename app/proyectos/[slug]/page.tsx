@@ -6,6 +6,8 @@ import { canonical } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
@@ -20,7 +22,7 @@ async function getProject(params: Props["params"]) {
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const project = await getProject(params);
   const previous = await parent;
-  const url = canonical(`/proyectos/${project.slug}`);
+  const url = canonical(`/proyectos/${project.slug}/`);
   return {
     title: project.name, description: project.description,
     alternates: { canonical: url },
